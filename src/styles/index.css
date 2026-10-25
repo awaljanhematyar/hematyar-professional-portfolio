@@ -1141,15 +1141,20 @@ h1 i {
 }
 .footer-right {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  max-width: 620px;
 }
 .footer-right a {
-  width: 39px;
-  height: 39px;
+  min-height: 44px;
+  padding: 10px 12px;
+  gap: 7px;
+  font-size: 13px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
 }
 .footer-right a:hover {
   border-color: var(--green);
@@ -2260,3 +2265,7 @@ h1 i {
 .wordcraft-captures img { display: block; width: 100%; height: auto; border-radius: 1rem; }
 .wordcraft-captures figcaption { margin-top: .75rem; font-size: .875rem; line-height: 1.6; }
 @media (max-width: 640px) { .wordcraft-captures { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 760px) {
+  .footer-right { justify-content: flex-start; max-width: 100%; }
+}
