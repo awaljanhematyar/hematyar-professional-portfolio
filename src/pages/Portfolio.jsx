@@ -34,6 +34,7 @@ import { configured } from "../lib/supabase.js";
 import { includeAtelierNorth } from "../data/atelierNorth.js";
 import { includeElevate } from "../data/elevate.js";
 import { includeWordCraft } from "../data/wordcraft.js";
+import { includePureNest } from "../data/pureNest.js";
 import WordCraftCaseStudy from "../components/WordCraftCaseStudy.jsx";
 
 /** Show a readable month/year for dates stored in the database. */
@@ -228,7 +229,7 @@ function PortfolioBody({ data }) {
     comments = [],
     site_settings: settings,
   } = data;
-  const projects = includeWordCraft(includeElevate(includeAtelierNorth(publishedProjects)));
+  const projects = includePureNest(includeWordCraft(includeElevate(includeAtelierNorth(publishedProjects))));
   const topSkills = skills.slice(0, 8);
   const categories = [...new Set(skills.map((x) => x.category || "Other"))];
   return (
@@ -669,7 +670,7 @@ export function ProjectDetails() {
     window.scrollTo(0, 0);
   }, [slug]);
   if (loading) return <div className="status-screen">Loading project…</div>;
-  const project = includeWordCraft(includeElevate(includeAtelierNorth(data?.projects))).find((p) => p.slug === slug);
+  const project = includePureNest(includeWordCraft(includeElevate(includeAtelierNorth(data?.projects)))).find((p) => p.slug === slug);
   if (error || !project)
     return (
       <div className="status-screen">

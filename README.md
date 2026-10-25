@@ -211,4 +211,17 @@ The existing Projects section and detail route include **Atelier North Interiors
 
 Run the integration regression checks with `node --test src/data/atelierNorth.test.mjs`, the existing `npm run check`, and `npm run build`.
 
+## PureNest Cleaning showcase
+
+The public Projects list and `/projects/purenest-cleaning-demo` detail route include **PureNest Cleaning**, a fictional Calgary cleaning company demo.
+
+- [Live demo](https://purenest-cleaning-demo.vercel.app)
+- [GitHub](https://github.com/awaljanhematyar/purenest-cleaning-demo)
+- React 19, Vite, Tailwind CSS, React Router, Lucide React, JavaScript and Vercel.
+- Cover: `public/projects/purenest-cleaning-demo.jpg`, captured from the actual live site.
+
+The entry is maintained in `src/data/pureNest.js`, using the portfolio's existing source-managed project pattern. Existing CMS records and project order are preserved. A published CMS record with the same slug takes priority, so it can later be managed through Admin without a duplicate public entry. This source entry is not a newly created Supabase record and is not editable in Admin until such a record is added.
+
+All prices and testimonials are illustrative. Demo forms do not send enquiries, save personal information, or create real bookings. See the project repository for QA results and image licensing.
+
 The studio, its concepts and testimonials are clearly fictional; its forms do not deliver messages or book appointments. Incorporated reference-photo licensing is documented in the [Atelier North image credits](https://github.com/awaljanhematyar/atelier-north-interiors/blob/main/IMAGE_CREDITS.md).
