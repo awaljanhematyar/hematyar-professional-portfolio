@@ -644,7 +644,7 @@ function PortfolioBody({ data }) {
           </div>
         </section>
       </main>
-      <SiteFooter profile={p} settings={settings} />
+      <SiteFooter profile={p} settings={settings} socialLinks={data.social_links} />
     </>
   );
 }
@@ -749,7 +749,7 @@ export function ProjectDetails() {
           {project.slug === "wordcraft" && <WordCraftCaseStudy />}
         </div>
       </main>
-      <SiteFooter profile={data.profile} settings={data.site_settings} />
+      <SiteFooter profile={data.profile} settings={data.site_settings} socialLinks={data.social_links} />
     </>
   );
 }
