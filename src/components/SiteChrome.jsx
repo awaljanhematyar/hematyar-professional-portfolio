@@ -5,7 +5,7 @@
  */
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowUpRight, Github, Linkedin, Mail, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Facebook, Github, Globe, Linkedin, Mail, Menu, Moon, Sun, X } from "lucide-react";
 import { configured } from "../lib/supabase.js";
 
 export const initials = (name = "") =>
@@ -102,7 +102,22 @@ export function SiteHeader({ profile }) {
     </header>
   );
 }
-export function SiteFooter({ profile, settings }) {
+export function SiteFooter({ profile, settings, socialLinks = [] }) {
+  const links = new Map();
+  const addLink = (platform, url) => {
+    if (!platform || !url || !/^https?:\/\//i.test(url)) return;
+    const key = platform.trim().toLowerCase();
+    links.set(key, { platform: key === "facebook" ? "Facebook" : platform, url });
+  };
+  addLink("LinkedIn", profile?.linkedin_url);
+  addLink("GitHub", profile?.github_url);
+  [...socialLinks]
+    .filter((link) => link.published !== false)
+    .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0))
+    .forEach((link) => addLink(link.platform, link.url));
+  const icons = { linkedin: Linkedin, github: Github, facebook: Facebook,
+    fiverr: BriefcaseBusiness, freelancer: BriefcaseBusiness, contra: Globe };
+
   return (
     <footer className="footer">
       <div className="container-max footer-main">
@@ -122,29 +137,20 @@ export function SiteFooter({ profile, settings }) {
           />
           <p>Building interfaces that feel as good as they function.</p>
         </div>
-        <div className="footer-right flex">
-          <a
-            href={profile?.linkedin_url || "#contact"}
-            target={profile?.linkedin_url ? "_blank" : undefined}
-            rel="noreferrer"
-            aria-label="LinkedIn"
-          >
-            <Linkedin size={19} />
+        <nav className="footer-right flex" aria-label="Social and freelance profiles">
+          {[...links.entries()].map(([key, link]) => {
+            const Icon = icons[key] || Globe;
+            return (
+              <a key={key} href={link.url} target="_blank" rel="noopener noreferrer">
+                <Icon size={18} aria-hidden="true" />
+                <span>{link.platform}</span>
+              </a>
+            );
+          })}
+          <a href={`mailto:${profile?.email || ""}`}>
+            <Mail size={18} aria-hidden="true" /><span>Email</span>
           </a>
-          {profile?.github_url && (
-            <a
-              href={profile.github_url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-            >
-              <Github size={19} />
-            </a>
-          )}
-          <a href={`mailto:${profile?.email || ""}`} aria-label="Email">
-            <Mail size={19} />
-          </a>
-        </div>
+        </nav>
       </div>
       <div className="container-max footer-bottom">
         <span>
